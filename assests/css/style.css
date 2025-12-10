@@ -1,0 +1,133 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none; /*dış çizgi olmasın*/
+    scroll-behavior: smooth; /*sayfalar arasında yavaş bir geçiş sağlıyor*/
+    font-family: 'Exco2', sans-serif;
+}
+
+:root {
+    --bg-color: #1f242d;
+    --second-bg-color: #323946;
+    --text-color: #fff;
+    --main-color: #a21caf;
+}
+
+html {
+    font-size: 62.5%;
+    overflow-x: hidden; /*web sitesinde sağlı sollu kaymayı engellemek için kullanılır*/
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+section {
+    min-height: 100vh; /*Sayfa da hangi değere gelirsen gel ona göre kendini konumlandır. yani ekran büyüdükçe veya küçüldükçe ona göre konum al*/
+}
+
+/*nabar start*/
+header {
+    position: fixed; /*headerimiz scrool bar hareket etsede sayfanın tepesinde yapışık şekilde durmakta*/
+    top: 0;
+    left: 0;
+    width: 100%; /*hangi genişlikte olursan ol ona göre kendini kapsat*/
+    padding: 2rem;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+.logo {
+    font-size: 2.5rem;
+    color: var(--text-color);
+    margin-left: 4rem;
+}
+.navbar a {
+    font-size: 1.7rem;
+    color: var(--text-color);
+    margin: 1rem;
+    padding-left: 3px;
+    position: relative;
+    transition: 0.3s; /* Geçişlerin yumuşak olması için ekleyebilirsin */
+}
+
+.navbar a:hover {
+    color: var(--main-color);
+}
+
+.navbar a::after {
+    content: '';
+    width: 0%;
+    height: 2px;
+    background: var(--main-color);
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    transition: width 0.3s;
+}
+
+.navbar a:hover::after,
+.navbar a.active-link::after {
+    width: 100%;
+}
+/*nabar end*/
+
+/* --- HAMBURGER MENÜ BAŞLANGIÇ --- */
+
+/* 1. Checkbox'ı her zaman gizle (görünmesine gerek yok, mantığı çalışsın yeter) */
+#menu-toggle {
+    display: none;
+}
+
+/* 2. Hamburger ikonunu masaüstünde gizle */
+.hamburger-icon {
+    display: none;
+    font-size: 3.6rem;
+    color: var(--text-color);
+    cursor: pointer; /*kodu, fare imlecini (ok işaretini), o nesnenin üzerine geldiğinde el işaretine (👆) dönüştürür.*/
+}
+
+/* 3. MOBİL GÖRÜNÜM (Max genişlik 768px olduğunda devreye gir) */
+@media (max-width: 768px) {
+    /* İkonu görünür yap */
+    .hamburger-icon {
+        display: block;
+    }
+
+    /* Navbar'ı gizle ve şekillendir */
+    .navbar {
+        position: absolute;
+        top: 100%; /* Header'ın hemen altına yapış */
+        left: 0;
+        width: 100%;
+        padding: 1rem 3%;
+        background-color: var(--bg-color); /* Senin arka plan rengin */
+        border-top: 0.1rem solid rgba(0, 0, 0, 0.2);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+
+        /* Menüyü varsayılan olarak gizliyoruz */
+        display: none;
+        flex-direction: column; /* Linkleri alt alta diz */
+    }
+
+    .navbar a {
+        display: block;
+        font-size: 2rem;
+        margin: 2rem 0; /* Linkler arası boşluk */
+        text-align: center; /* Yazıları ortala */
+    }
+
+    /* --- SİHİRLİ KOD --- */
+    /* Checkbox işaretlendiğinde (checked) hemen sonrasındaki navbar'ı göster */
+    #menu-toggle:checked ~ .navbar {
+        display: flex; /* veya block */
+    }
+}
+/* --- HAMBURGER MENÜ BİTİŞ --- */
